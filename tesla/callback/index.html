@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tesla authorisation code</title>
+<style>
+ body{font:16px/1.5 -apple-system,system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#111}
+ code,textarea{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+ textarea{width:100%;height:140px;padding:10px;border:1px solid #ccc;border-radius:8px}
+ .k{font-weight:600;margin-top:18px}
+ .muted{color:#666}
+</style>
+<h1>Tesla authorisation code</h1>
+<p class="muted">This page just shows what Tesla sent back. Copy the code to Jude in the chat.</p>
+<div class="k">Authorisation code</div>
+<textarea id="code" readonly></textarea>
+<div class="k">Full response</div>
+<textarea id="raw" readonly></textarea>
+<div class="k">Errors</div>
+<div id="err" class="muted">none</div>
+<script>
+ const p = new URLSearchParams(location.search);
+ const code = p.get('code') || '';
+ const err  = p.get('error') || p.get('error_description') || '';
+ document.getElementById('code').value = code || '(no code in the URL)';
+ document.getElementById('raw').value  = location.search || '(nothing)';
+ if (err) document.getElementById('err').textContent = err;
+ if (code) document.getElementById('code').select();
+</script>
